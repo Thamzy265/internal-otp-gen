@@ -1,5 +1,10 @@
-const { contextBridge } = require('electron');
+const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
-  ping: () => 'pong',
+  getInitialState: () => ipcRenderer.invoke('getInitialState'),
+  login: (username, password) => ipcRenderer.invoke('login', { username, password }),
+  setUser: () => ipcRenderer.invoke('setUser'),
+  requestOtp: () => ipcRenderer.invoke('requestOtp'),
+  logout: () => ipcRenderer.invoke('logout'),
+  deviceInfoPreview: () => ipcRenderer.invoke('deviceInfoPreview'),
 });
