@@ -45,7 +45,16 @@ function register() {
     const deviceId = store.getDeviceId();
     if (!token || !deviceId) throw new Error('Not registered');
 
-    const res = await api.post('/otp/request', { token, body: { deviceId } });
+    let res;
+    try {
+      res = await api.post('/otp/request', { token, body: { deviceId } });
+    } catch (err) {
+      if (err && err.status === 401) {
+        store.clear();
+        throw new Error('AUTH_EXPIRED');
+      }
+      throw err;
+    }
     if (!res || res.success !== true || typeof res.otp !== 'string') {
       throw new Error('Malformed OTP response');
     }

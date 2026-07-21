@@ -40,8 +40,8 @@ export function mountOtp(root, onStateChange) {
       if (replaceImmediately) tick();
     } catch (err) {
       if (disposed) return;
-      if (err && err.status === 401) {
-        await window.api.logout();
+      const authExpired = err && (err.status === 401 || /AUTH_EXPIRED/.test(err.message || ''));
+      if (authExpired) {
         await onStateChange();
         return;
       }
