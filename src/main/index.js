@@ -3,7 +3,12 @@ const path = require('path');
 const ipc = require('./ipc.js');
 
 if (process.env.DEV_FAKE_LOGIN === '1') {
-  require('./store.js').setAuthToken('dev-token');
+  const store = require('./store.js');
+  store.setAuthToken('dev-token');
+  if (process.env.DEV_FAKE_REGISTERED === '1') {
+    store.setDeviceId('dev-device');
+    store.setRegistered(true);
+  }
 }
 
 function createWindow() {
