@@ -25,3 +25,12 @@ button:disabled { background: #93b7f2; cursor: not-allowed; }
   font-size: 13px;
   min-height: 1em;
 }
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+.info-row .k { color: #555; }
+.info-row .v { font-weight: 600; }
