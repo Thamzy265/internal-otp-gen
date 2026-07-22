@@ -1,0 +1,22 @@
+appId: com.msa.internalotpgen
+productName: Internal OTP
+directories:
+  output: dist
+files:
+  - "src/**/*"
+  - "config/**/*"
+  - "package.json"
+extraMetadata:
+  main: src/main/index.js
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.utilities
+win:
+  target:
+    - nsis
+linux:
+  target:
+    - AppImage
+    - deb
