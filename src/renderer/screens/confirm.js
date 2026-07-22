@@ -1,12 +1,31 @@
+import { BRAND_HTML, setupLogo } from '../brand.js';
+
 export function mountConfirm(root, onSuccess) {
   root.innerHTML = `
-    <h1>Confirm this machine</h1>
-    <div id="rows">Loading device info…</div>
-    <button id="set-user" type="button" disabled>Set User</button>
-    <div class="error" id="error" role="alert"></div>
+    <div class="screen">
+      ${BRAND_HTML}
+      <div class="screen-head">
+        <h1 class="screen-title">Register this machine</h1>
+        <p class="screen-subtitle">Confirm your device details before continuing</p>
+      </div>
+      <div class="info-list" id="rows">
+        <div class="info-row">
+          <span class="k">OS username</span><span class="v" id="val-os">—</span>
+        </div>
+        <div class="info-row">
+          <span class="k">Machine name</span><span class="v" id="val-host">—</span>
+        </div>
+        <div class="info-row">
+          <span class="k">Local IPv4</span><span class="v" id="val-ip">—</span>
+        </div>
+      </div>
+      <button id="set-user" type="button" class="btn-primary" disabled>Register device</button>
+      <div class="error" id="error" role="alert"></div>
+    </div>
   `;
 
-  const rowsEl = root.querySelector('#rows');
+  setupLogo(root);
+
   const btn = root.querySelector('#set-user');
   const errorEl = root.querySelector('#error');
 
@@ -25,14 +44,11 @@ export function mountConfirm(root, onSuccess) {
   btn.addEventListener('click', handleClick);
 
   window.api.deviceInfoPreview().then((info) => {
-    rowsEl.innerHTML = `
-      <div class="info-row"><span class="k">OS username</span><span class="v">${escape(info.osUsername)}</span></div>
-      <div class="info-row"><span class="k">Machine name</span><span class="v">${escape(info.hostname)}</span></div>
-      <div class="info-row"><span class="k">Local IPv4</span><span class="v">${escape(info.localIp ?? '—')}</span></div>
-    `;
+    root.querySelector('#val-os').textContent = escape(info.osUsername);
+    root.querySelector('#val-host').textContent = escape(info.hostname);
+    root.querySelector('#val-ip').textContent = escape(info.localIp ?? '—');
     btn.disabled = false;
   }).catch((err) => {
-    rowsEl.textContent = '';
     errorEl.textContent = `Could not read device info: ${err.message}`;
   });
 

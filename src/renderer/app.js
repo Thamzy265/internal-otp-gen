@@ -32,3 +32,5 @@ async function refresh() {
 refresh().catch((err) => {
   root.textContent = `Startup error: ${err.message}`;
 });
+
+window.api.onForceLogout(() => refresh());

@@ -7,4 +7,5 @@ contextBridge.exposeInMainWorld('api', {
   requestOtp: () => ipcRenderer.invoke('requestOtp'),
   logout: () => ipcRenderer.invoke('logout'),
   deviceInfoPreview: () => ipcRenderer.invoke('deviceInfoPreview'),
+  onForceLogout: (cb) => ipcRenderer.on('force-logout', () => cb()),
 });

@@ -1,17 +1,29 @@
+import { BRAND_HTML, setupLogo } from '../brand.js';
+
 export function mountLogin(root, onSuccess) {
   root.innerHTML = `
-    <h1>Sign in</h1>
-    <form id="login-form" autocomplete="off">
-      <label>Username
-        <input id="username" name="username" type="text" required autofocus />
-      </label>
-      <label>Password
-        <input id="password" name="password" type="password" required />
-      </label>
-      <button type="submit" id="submit">Sign in</button>
-      <div class="error" id="error" role="alert"></div>
-    </form>
+    <div class="screen">
+      ${BRAND_HTML}
+      <div class="screen-head">
+        <h1 class="screen-title">Welcome back</h1>
+        <p class="screen-subtitle">Sign in to access your OTP</p>
+      </div>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required autofocus placeholder="Your username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required placeholder="Your password" />
+        </div>
+        <button type="submit" id="submit" class="btn-primary">Sign in</button>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+    </div>
   `;
+
+  setupLogo(root);
 
   const form = root.querySelector('#login-form');
   const submit = root.querySelector('#submit');

@@ -1,6 +1,7 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const ipc = require('./ipc.js');
+const session = require('./session.js');
 
 if (process.env.DEV_FAKE_LOGIN === '1') {
   const store = require('./store.js');
@@ -14,7 +15,7 @@ if (process.env.DEV_FAKE_LOGIN === '1') {
 function createWindow() {
   const win = new BrowserWindow({
     width: 420,
-    height: 520,
+    height: 580,
     resizable: false,
     webPreferences: {
       preload: path.join(__dirname, '..', 'preload', 'preload.js'),
@@ -25,6 +26,7 @@ function createWindow() {
   });
 
   win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+  session.register(win);
 }
 
 app.whenReady().then(() => {

@@ -6,6 +6,7 @@ const backing = new Store({ name: 'otp-app-state' });
 const KEY_TOKEN = 'authToken';
 const KEY_REGISTERED = 'isRegistered';
 const KEY_DEVICE_ID = 'deviceId';
+const KEY_LOGIN_AT = 'loginAt';
 
 function canEncrypt() {
   try {
@@ -56,6 +57,19 @@ function getDeviceId() {
   return backing.get(KEY_DEVICE_ID);
 }
 
+function setLoginAt(ts) {
+  backing.set(KEY_LOGIN_AT, ts);
+}
+
+function getLoginAt() {
+  return backing.get(KEY_LOGIN_AT) ?? null;
+}
+
+function clearAuth() {
+  backing.delete(KEY_TOKEN);
+  backing.delete(KEY_LOGIN_AT);
+}
+
 function clear() {
   backing.delete(KEY_TOKEN);
   backing.delete(KEY_REGISTERED);
@@ -69,5 +83,8 @@ module.exports = {
   isRegistered,
   setDeviceId,
   getDeviceId,
+  setLoginAt,
+  getLoginAt,
+  clearAuth,
   clear,
 };

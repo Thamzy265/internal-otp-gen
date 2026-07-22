@@ -32,10 +32,24 @@ describe('config.load', () => {
     expect(() => load()).toThrow(/X_API_KEY/);
   });
 
-  it('throws when API_BASE is not https', () => {
+  it('throws when API_BASE is not https and host is not localhost', () => {
     process.env.API_BASE = 'http://otp.example.com';
     process.env.X_API_KEY = 'abc123';
     const { load } = require('../config/config.js');
     expect(() => load()).toThrow(/https/i);
+  });
+
+  it('allows http://localhost for local development', () => {
+    process.env.API_BASE = 'http://localhost:8080';
+    process.env.X_API_KEY = 'abc123';
+    const { load } = require('../config/config.js');
+    expect(load()).toEqual({ apiBase: 'http://localhost:8080', xApiKey: 'abc123' });
+  });
+
+  it('allows http://127.0.0.1 for local development', () => {
+    process.env.API_BASE = 'http://127.0.0.1:8080';
+    process.env.X_API_KEY = 'abc123';
+    const { load } = require('../config/config.js');
+    expect(load()).toEqual({ apiBase: 'http://127.0.0.1:8080', xApiKey: 'abc123' });
   });
 });
